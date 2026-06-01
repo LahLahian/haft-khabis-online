@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <title>هفت خبیث آنلاین</title>
+  <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+</head>
+<body>
+  <h2>هفت خبیث آنلاین</h2>
+
+  <div>
+    <input id="roomId" placeholder="کد اتاق">
+    <input id="playerName" placeholder="اسم شما">
+    <button onclick="joinRoom()">ورود به اتاق</button>
+  </div>
+
+  <div id="players"></div>
+
+  <script>
+    const socket = io();
+
+    function joinRoom() {
+      const roomId = document.getElementById("roomId").value;
+      const playerName = document.getElementById("playerName").value;
+
+      socket.emit("joinRoom", { roomId, playerName });
+    }
+
+    socket.on("playersUpdate", players => {
+      document.getElementById("players").innerHTML =
+        players.map(p => `<div>${p.name}</div>`).join("");
+    });
+  </script>
+</body>
+</html>
